@@ -89,7 +89,7 @@ Para utilizar os scripts, execute o script Install.sh com privilégios de admini
 A seguir, inicie o script tab1.py também com privilégios de administrador:
 * sudo python tab1.py
 
-As instruções para o uso são apresentadas pelo script. Inicialmente é gerada a figura 09 do artigo. A seguir são oferecidas as opções de simulação das Topologias Jellyfish e Fat-tree. Param ambas são instanciados scripts que utilizam a ferramenta iperf para geração de tráfego. Conforme dito anteriormente, instruções são fornecidas pelo script, bem como localização de resultados.
+As instruções para o uso são apresentadas pelo script. São oferecidas as opções de simulação das Topologias Jellyfish e Fat-tree. Param ambas são instanciados scripts que utilizam a ferramenta iperf para geração de tráfego. Conforme dito anteriormente, instruções são fornecidas pelo script, bem como localização de resultados.
 
 ### Parâmetros utilizados
 Testes utilizando um grande número de dispositivos falharam em sua utilização, principalmente ao utilizar a topologia Fat-tree. Foi preciso reduzir a quantidade de dispositivos. Para a topologia fat-tree adotou-se "pod" igual a 4, como mostra a topologia abaixo:
@@ -105,9 +105,7 @@ Cada "Edge Switch" (conecta os hosts) na topologia Fat-tree conecta dois hosts, 
 
 Para as simulação de uso da largura de banda, utilizou-se um número aproximado de conexão entre hosts que simularam em modo cliente e servidor. Para o Fat-tree foram 8 hosts ativos (44% do total de hosts) e para a topologia Jellyfish 10 hosts (50%).
 
-A ferramenta escolhida para testar a largura de banda foi o iperf. Iperf é amplamente utilizado para testes do tipo. Os pares cliente-servidor são iniciados em sequência, com os cliente enviando pacotes por um período de 10 segundos. Ao final são contabilizados o montante enviado de acordo com a topologia e o algoritmo de controle de congestionamento.
-
-
+A ferramenta escolhida para testar a largura de banda foi o iperf. Iperf é amplamente utilizado para testes do tipo. Os pares cliente-servidor são iniciados em sequência, com os cliente enviando pacotes por um período de 10 segundos. Ao final são contabilizados o montante enviado de acordo com a topologia e o algoritmo de controle de congestionamento. O resultado encontra-se na tabela exibida anteriormente.
 
 ### Dificuldades Encontradas
 Considerando a falta de experiência com SDNs (Software Defined Networking), foi utilizada uma parcela considerável de tempo no teste de controladores para utilização no trabalho. A sessão de perguntas frequentes do mininet indica que para a utilização de topologias que possuem loops, ou seja, o caso deste trabalho, somente os controladores ONOS e Opendaylight possuem garantia de funcionamento. O Opendaylight possui ótimas funcionalidades, como visualização da topologia, porém, não foram encontradas implementações para o controladores trabalharem com os protocolos ECMP e KSP. Também não foram encontrados para o controlador ONOS e Ryu, este último também testado. 
