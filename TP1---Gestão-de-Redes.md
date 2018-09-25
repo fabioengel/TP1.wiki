@@ -67,6 +67,7 @@ A utilização de roteamento por multicaminhos possui entre os benefícios, o au
 A tabela abaixo mostra os resultados obtidos a partir da simulação realizada. Diferente da TAB 1 de [1], a simulação não considerou o MPTCP (Multipath TCP) devido as dificuldades de seu uso. Os resultados divergiram aos apresentados em [1]. Acredita-se que com a utilização de poucos dispositivos, limitando os tamanhos das topologias, fez com que o Jellyfish não se beneficiasse de sua principal vantagem sobre o Fat-tree, o qual é a obtenção do comprimento médio do caminho entre os servidores menor do que em uma topologia Fat-tree. Conforme é possível observar na Tabela 1, a topologia Fat-tree apresenta melhor uso da largura de banda, conseguindo utilizar em quase sua totalidade.
 
 ![Reprodução parcial da Tabela 1](https://github.com/fabioengel/TP1/blob/master/tab1fig.png)
+TAB: Reprodução parcial da Tabela 1
 
 ### Passos para reprodução
 Softwares/Linguagens utilizados:
@@ -99,10 +100,12 @@ Testes utilizando um grande número de dispositivos falharam em sua utilização
 O mesmo número de switches utilizados pela topologia Fat-tree (20) foram utilizados na simulação da Topologia Jellyfish. As figuras abaixo mostram exemplos retirados a partir dos dados obtido no mininet, utilizando o site http://demo.spear.narmox.com/app/?apiurl=demo#!/mininet, o qual reproduz a topologia.
 
 ![Reprodução Topologia Fat-tree](https://github.com/fabioengel/TP1/blob/master/Fat-tree.png)
+FIG: Reprodução Topologia Fat-tree
 
 ![Reprodução Topologia Jellyfish](https://github.com/fabioengel/TP1/blob/master/jellyfish.png)
+FIG: Reprodução Topologia Jellyfish. Organização feita para demonstração, uma vez que a organização dos hosts é aleatória, respeitando o limite de links utilizados.
 
-Cada "Edge Switch" (conecta os hosts) na topologia Fat-tree conecta dois hosts, totalizando 16 ao todo. Já a topologia Jellyfish conecta um host a cada switch utilizado.
+Cada "Edge Switch" (conecta os hosts) na topologia Fat-tree conecta dois hosts, totalizando 16 ao todo. Já a topologia Jellyfish conecta um host a cada switch utilizado e 3 outros switches.
 
 Para as simulação de uso da largura de banda, utilizou-se um número aproximado de conexão entre hosts que simularam em modo cliente e servidor. Para o Fat-tree foram 8 hosts ativos (44% do total de hosts) e para a topologia Jellyfish 10 hosts (50%).
 
