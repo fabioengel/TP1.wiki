@@ -50,7 +50,7 @@ Caminhos utilizando KSP = 2:
 
 Note que para o ECMP apenas um único "melhor caminho" foi selecionado para cada par de switches. Isto implica na inexistência de outros "melhores caminhos", isto é, de caminhos de mesmo custo considerados "melhores". Em uma topologia com um maior número de switches, mais de um "melhor caminho" deverá aparecer em múltiplos pares de switch utilizando o ECMP, entretanto, a diversidade de caminhos ainda será inferior do que se ao utilizar o KSP. Isto é o que a Figura 9 do artigo indica. Esta figura é reproduzida abaixo. Para tal reprodução, são considerados 230 switches com no máximo 10 links com outros switches.
 
-![Diversidade de caminhos](https://github.com/fabioengel/TP1/blob/master/rrg_10_230_plot.png)
+![Diversidade de caminhos](https://github.com/fabioengel/TP1/blob/master/Figura%209_plot.png)
 
 O ECMP não produz diversidade de caminhos suficiente para o Jellyfish, pois, para utilizar toda capacidade da topologia é necessário o uso também de caminhos mais longos. O resultado obtido corresponde ao apresentado em [1].
 
@@ -58,6 +58,8 @@ O ECMP não produz diversidade de caminhos suficiente para o Jellyfish, pois, pa
 Para a reprodução foi utilizado o pacote para python NetworkX (https://networkx.github.io/). Como apresentado pelos autores do pacote, NetworkX pode ser utilizado para criação, manipulação e estudo de estruturas e funções complexas de rede. As rotas utilizadas pelos protocolos ECMP e KSP são calculadas a partir deste pacote, por meio das funções all_shortest_paths e shortest_simple_paths, respectivamente.
 Após a contagem dos links, utilizou-se o framework matplotlib.pyplot para o plot do gráfico.
 
+Para execução utilize:
+* sudo python fig9.py
 ## Reprodução da Tabela 1
 A utilização de roteamento por multicaminhos possui entre os benefícios, o aumento da largura de banda utilizada. Ou seja, utiliza de maneira mais eficiente os recursos físicos, especificamente a largura de banda da rede. Considerando as duas topologias apresentadas até então, [1] compara na Tabela 1 do artigo a taxa de transferência média como porcentagem da taxa de transmissão das interfaces de rede dos servidores, sob diferentes esquemas de balanceamento de carga.
 
