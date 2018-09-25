@@ -63,6 +63,8 @@ Para execução utilize:
 ## Reprodução da Tabela 1
 A utilização de roteamento por multicaminhos possui entre os benefícios, o aumento da largura de banda utilizada. Ou seja, utiliza de maneira mais eficiente os recursos físicos, especificamente a largura de banda da rede. Considerando as duas topologias apresentadas até então, [1] compara na Tabela 1 do artigo a taxa de transferência média como porcentagem da taxa de transmissão das interfaces de rede dos servidores, sob diferentes esquemas de balanceamento de carga.
 
+A tabela abaixo mostra os resultados obtidos a partir da simulação realizada. Diferente da TAB 1 de [1], a simulação não considerou o MPTCP (Multipath TCP) devido as dificuldades de seu uso.
+
 ![Reprodução parcial da Tabela 1](https://github.com/fabioengel/TP1/blob/master/tab1.png)
 
 ### Passos para reprodução
