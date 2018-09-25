@@ -60,10 +60,11 @@ Após a contagem dos links, utilizou-se o framework matplotlib.pyplot para o plo
 
 Para execução utilize:
 * sudo python fig9.py
+
 ## Reprodução da Tabela 1
 A utilização de roteamento por multicaminhos possui entre os benefícios, o aumento da largura de banda utilizada. Ou seja, utiliza de maneira mais eficiente os recursos físicos, especificamente a largura de banda da rede. Considerando as duas topologias apresentadas até então, [1] compara na Tabela 1 do artigo a taxa de transferência média como porcentagem da taxa de transmissão das interfaces de rede dos servidores, sob diferentes esquemas de balanceamento de carga.
 
-A tabela abaixo mostra os resultados obtidos a partir da simulação realizada. Diferente da TAB 1 de [1], a simulação não considerou o MPTCP (Multipath TCP) devido as dificuldades de seu uso.
+A tabela abaixo mostra os resultados obtidos a partir da simulação realizada. Diferente da TAB 1 de [1], a simulação não considerou o MPTCP (Multipath TCP) devido as dificuldades de seu uso. Os resultados divergiram aos apresentados em [1]. Acredita-se que com a utilização de poucos dispositivos, limitando os tamanhos das topologias, fez com que o Jellyfish não se beneficiasse de sua principal vantagem sobre o Fat-tree, o qual é a obtenção do comprimento médio do caminho entre os servidores menor do que em uma topologia Fat-tree. Conforme é possível observar na Tabela 1, a topologia Fat-tree apresenta melhor uso da largura de banda, conseguindo utilizar em quase sua totalidade.
 
 ![Reprodução parcial da Tabela 1](https://github.com/fabioengel/TP1/blob/master/tab1.png)
 
