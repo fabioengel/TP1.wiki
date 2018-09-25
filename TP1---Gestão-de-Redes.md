@@ -66,7 +66,7 @@ A utilização de roteamento por multicaminhos possui entre os benefícios, o au
 
 A tabela abaixo mostra os resultados obtidos a partir da simulação realizada. Diferente da TAB 1 de [1], a simulação não considerou o MPTCP (Multipath TCP) devido as dificuldades de seu uso. Os resultados divergiram aos apresentados em [1]. Acredita-se que com a utilização de poucos dispositivos, limitando os tamanhos das topologias, fez com que o Jellyfish não se beneficiasse de sua principal vantagem sobre o Fat-tree, o qual é a obtenção do comprimento médio do caminho entre os servidores menor do que em uma topologia Fat-tree. Conforme é possível observar na Tabela 1, a topologia Fat-tree apresenta melhor uso da largura de banda, conseguindo utilizar em quase sua totalidade.
 
-![Reprodução parcial da Tabela 1](https://github.com/fabioengel/TP1/blob/master/tab1.png)
+![Reprodução parcial da Tabela 1](https://github.com/fabioengel/TP1/blob/master/tab1fig.png)
 
 ### Passos para reprodução
 Softwares/Linguagens utilizados:
