@@ -98,10 +98,11 @@ Softwares/Linguagens utilizados:
 Livrarias:
 * graphviz: software para visualização de grafos (opcional)
 * networkx: Pacote para criação, manipulação e estudo de estruturas dinâmicas. Utilizado para criação de grafos.
+* netaddress: Possibilita criar, manipular e operar endereços de rede IP.
 
 As instruções para instalação do mininet podem ser obtidas em: http://mininet.org/download/. Python 2.7 pode ser obtido em https://www.python.org/download/releases/2.7.2/. Pox, Ripl e RiplPox estão disponíveis neste repositório. Para instalação das livrarias recomenda-se:
 * sudo apt-get install python-dev graphviz libgraphviz-dev pkg-config
-* sudo pip install pygraphviz networkx
+* sudo pip install pygraphviz networkx netaddress
 
 Para utilizar os scripts, execute o script Install.sh com privilégios de administrador:
 * sudo ./Install.sh
