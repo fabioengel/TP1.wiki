@@ -64,10 +64,28 @@ Para execução utilize:
 ## Reprodução da Tabela 1
 A utilização de roteamento por multicaminhos possui entre os benefícios, o aumento da largura de banda utilizada. Ou seja, utiliza de maneira mais eficiente os recursos físicos, especificamente a largura de banda da rede. Considerando as duas topologias apresentadas até então, [1] compara na Tabela 1 do artigo a taxa de transferência média como porcentagem da taxa de transmissão das interfaces de rede dos servidores, sob diferentes esquemas de balanceamento de carga.
 
-A tabela abaixo mostra os resultados obtidos a partir da simulação realizada. Diferente da TAB 1 de [1], a simulação não considerou o MPTCP (Multipath TCP) devido as dificuldades de seu uso. Os resultados divergiram aos apresentados em [1]. Acredita-se que com a utilização de poucos dispositivos, limitando os tamanhos das topologias, fez com que o Jellyfish não se beneficiasse de sua principal vantagem sobre o Fat-tree, o qual é a obtenção do comprimento médio do caminho entre os servidores menor do que em uma topologia Fat-tree. Conforme é possível observar na Tabela 1, a topologia Fat-tree apresenta melhor uso da largura de banda, conseguindo utilizar em quase sua totalidade.
+A tabela abaixo mostra os resultados obtidos a partir da simulação realizada. Diferente da TAB 1 de [1], a simulação não considerou o MPTCP (Multipath TCP) devido as dificuldades de seu uso. Os resultados divergiram aos apresentados em [1]. Acredita-se que com a utilização de poucos dispositivos, limitando os tamanhos das topologias, fez com que o Jellyfish não se beneficiasse de sua principal vantagem sobre o Fat-tree, o qual é a obtenção do comprimento médio do caminho entre os servidores menor do que em uma topologia Fat-tree. Conforme é possível observar na Tabela 1, a topologia Fat-tree apresenta desempenho equiparável sobre o uso da largura de banda quando considera-se apenas um único fluxo e Jellyfish utilizando ECMP. Ao utilizar 8 fluxos, ambas topologias conseguem atingir, ou estar muito próximo, a sua totalidade.
 
 ![Reprodução parcial da Tabela 1](https://github.com/fabioengel/TP1/blob/master/tab1fig.png)
 TAB: Reprodução parcial da Tabela 1
+
+### Parâmetros utilizados
+Testes utilizando um grande número de dispositivos falharam em sua utilização, principalmente ao utilizar a topologia Fat-tree. Foi preciso reduzir a quantidade de dispositivos. Para a topologia fat-tree adotou-se "pod" igual a 4, como mostra a topologia abaixo:
+![Figura adaptada de: https://www.cs.cornell.edu/courses/cs5413/2014fa/lectures/08-fattree.pdf](https://github.com/fabioengel/TP1/blob/master/fatTopology.png)
+
+O mesmo número de switches utilizados pela topologia Fat-tree (20) foram utilizados na simulação da Topologia Jellyfish. As figuras abaixo mostram exemplos retirados a partir dos dados obtido no mininet, utilizando o site http://demo.spear.narmox.com/app/?apiurl=demo#!/mininet, o qual reproduz a topologia.
+
+![Reprodução Topologia Fat-tree](https://github.com/fabioengel/TP1/blob/master/Fat-tree.png)
+FIG: Reprodução Topologia Fat-tree
+
+![Reprodução Topologia Jellyfish](https://github.com/fabioengel/TP1/blob/master/jellyfish.png)
+FIG: Reprodução Topologia Jellyfish. Organização feita para demonstração, uma vez que a organização dos hosts é aleatória, respeitando o limite de links utilizados.
+
+Cada "Edge Switch" (conecta os hosts) na topologia Fat-tree conecta dois hosts, totalizando 16 ao todo. Já a topologia Jellyfish conecta um host a cada switch utilizado e 3 outros switches.
+
+Para as simulação de uso da largura de banda, utilizou-se um número aproximado de conexão entre hosts que simularam em modo cliente e servidor. Para o Fat-tree foram 8 hosts ativos (44% do total de hosts) e para a topologia Jellyfish 10 hosts (50%).
+
+A ferramenta escolhida para testar a largura de banda foi o iperf. Iperf é amplamente utilizado para testes do tipo. Os pares cliente-servidor são iniciados em sequência, com os cliente enviando pacotes por um período de 10 segundos. Ao final são contabilizados o montante enviado de acordo com a topologia e o algoritmo de controle de congestionamento. O resultado encontra-se na tabela exibida anteriormente.
 
 ### Passos para reprodução
 Softwares/Linguagens utilizados:
@@ -92,24 +110,6 @@ A seguir, inicie o script tab1.py também com privilégios de administrador:
 * sudo python tab1.py
 
 As instruções para o uso são apresentadas pelo script. São oferecidas as opções de simulação das Topologias Jellyfish e Fat-tree. Param ambas são instanciados scripts que utilizam a ferramenta iperf para geração de tráfego. Conforme dito anteriormente, instruções são fornecidas pelo script, bem como localização de resultados.
-
-### Parâmetros utilizados
-Testes utilizando um grande número de dispositivos falharam em sua utilização, principalmente ao utilizar a topologia Fat-tree. Foi preciso reduzir a quantidade de dispositivos. Para a topologia fat-tree adotou-se "pod" igual a 4, como mostra a topologia abaixo:
-![Figura adaptada de: https://www.cs.cornell.edu/courses/cs5413/2014fa/lectures/08-fattree.pdf](https://github.com/fabioengel/TP1/blob/master/fatTopology.png)
-
-O mesmo número de switches utilizados pela topologia Fat-tree (20) foram utilizados na simulação da Topologia Jellyfish. As figuras abaixo mostram exemplos retirados a partir dos dados obtido no mininet, utilizando o site http://demo.spear.narmox.com/app/?apiurl=demo#!/mininet, o qual reproduz a topologia.
-
-![Reprodução Topologia Fat-tree](https://github.com/fabioengel/TP1/blob/master/Fat-tree.png)
-FIG: Reprodução Topologia Fat-tree
-
-![Reprodução Topologia Jellyfish](https://github.com/fabioengel/TP1/blob/master/jellyfish.png)
-FIG: Reprodução Topologia Jellyfish. Organização feita para demonstração, uma vez que a organização dos hosts é aleatória, respeitando o limite de links utilizados.
-
-Cada "Edge Switch" (conecta os hosts) na topologia Fat-tree conecta dois hosts, totalizando 16 ao todo. Já a topologia Jellyfish conecta um host a cada switch utilizado e 3 outros switches.
-
-Para as simulação de uso da largura de banda, utilizou-se um número aproximado de conexão entre hosts que simularam em modo cliente e servidor. Para o Fat-tree foram 8 hosts ativos (44% do total de hosts) e para a topologia Jellyfish 10 hosts (50%).
-
-A ferramenta escolhida para testar a largura de banda foi o iperf. Iperf é amplamente utilizado para testes do tipo. Os pares cliente-servidor são iniciados em sequência, com os cliente enviando pacotes por um período de 10 segundos. Ao final são contabilizados o montante enviado de acordo com a topologia e o algoritmo de controle de congestionamento. O resultado encontra-se na tabela exibida anteriormente.
 
 ### Dificuldades Encontradas
 Considerando a falta de experiência com SDNs (Software Defined Networking), foi utilizada uma parcela considerável de tempo no teste de controladores para utilização no trabalho. A sessão de perguntas frequentes do mininet indica que para a utilização de topologias que possuem loops, ou seja, o caso deste trabalho, somente os controladores ONOS e Opendaylight possuem garantia de funcionamento. O Opendaylight possui ótimas funcionalidades, como visualização da topologia, porém, não foram encontradas implementações para o controladores trabalharem com os protocolos ECMP e KSP. Também não foram encontrados para o controlador ONOS e Ryu, este último também testado. 
