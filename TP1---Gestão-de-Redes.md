@@ -90,15 +90,20 @@ A seguir, inicie o script main.py também com privilégios de administrador
 As instruções para o uso são apresentadas pelo script. Inicialmente é gerada a figura 09 do artigo. A seguir são oferecidas as opções de simulação das Topologias Jellyfish e Fat-tree. Param ambas são instanciados scripts que utilizam a ferramenta iperf para geração de tráfego. Conforme dito anteriormente, instruções são fornecidas pelo script, bem como localização de resultados.
 
 ### Parâmetros utilizados
-Testes utilizando um grande número de dispositivos falharam em sua utilização, principalmente ao utilizar a topologia Fat-tree. Foi preciso reduzir a quantidade de dispositivos utilizados. Para a topologia fat-tree adotou-se "pod" igual a 4, como mostra a topologia abaixo:
+Testes utilizando um grande número de dispositivos falharam em sua utilização, principalmente ao utilizar a topologia Fat-tree. Foi preciso reduzir a quantidade de dispositivos. Para a topologia fat-tree adotou-se "pod" igual a 4, como mostra a topologia abaixo:
 ![Figura adaptada de: https://www.cs.cornell.edu/courses/cs5413/2014fa/lectures/08-fattree.pdf](https://github.com/fabioengel/TP1/blob/master/fatTopology.png)
 
-O mesmo número de switches utilizados pela topologia Fat-tree foram utilizados na simulação da Topologia Jellyfish. As figuras abaixo mostram exemplos retirados a partir dos dados obtido no mininet, utilizando o site http://demo.spear.narmox.com/app/?apiurl=demo#!/mininet, o qual reproduz a topologia.
+O mesmo número de switches utilizados pela topologia Fat-tree (20) foram utilizados na simulação da Topologia Jellyfish. As figuras abaixo mostram exemplos retirados a partir dos dados obtido no mininet, utilizando o site http://demo.spear.narmox.com/app/?apiurl=demo#!/mininet, o qual reproduz a topologia.
 
 ![Reprodução Topologia Fat-tree](https://github.com/fabioengel/TP1/blob/master/Fat-tree.png)
 
 ![Reprodução Topologia Jellyfish](https://github.com/fabioengel/TP1/blob/master/jellyfish.png)
 
+Cada "Edge Switch" (conecta os hosts) na topologia Fat-tree conecta dois hosts, totalizando 16 ao todo. Já a topologia Jellyfish conecta um host a cada switch utilizado.
+
+Para as simulação de uso da largura de banda, utilizou-se um número aproximado de conexão entre hosts que simularam em modo cliente e servidor. Para o Fat-tree foram 8 hosts ativos (44% do total de hosts) e para a topologia Jellyfish 10 hosts (50%).
+
+A ferramenta escolhida para testar a largura de banda foi o iperf. Iperf é amplamente utilizado para testes do tipo. Os pares cliente-servidor são iniciados em sequência, com os cliente enviando pacotes por um período de 10 segundos. Ao final são contabilizados o montante enviado de acordo com a topologia e o algoritmo de controle de congestionamento.
 
 
 
