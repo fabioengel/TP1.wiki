@@ -90,7 +90,17 @@ A seguir, inicie o script main.py também com privilégios de administrador
 As instruções para o uso são apresentadas pelo script. Inicialmente é gerada a figura 09 do artigo. A seguir são oferecidas as opções de simulação das Topologias Jellyfish e Fat-tree. Param ambas são instanciados scripts que utilizam a ferramenta iperf para geração de tráfego. Conforme dito anteriormente, instruções são fornecidas pelo script, bem como localização de resultados.
 
 ### Parâmetros utilizados
-Testes utilizando um grande número de dispositivos falharam em sua utilização. 
+Testes utilizando um grande número de dispositivos falharam em sua utilização, principalmente ao utilizar a topologia Fat-tree. Foi preciso reduzir a quantidade de dispositivos utilizados. Para a topologia fat-tree adotou-se "pod" igual a 4, como mostra a topologia abaixo:
+![Figura adaptada de: https://www.cs.cornell.edu/courses/cs5413/2014fa/lectures/08-fattree.pdf](https://github.com/fabioengel/TP1/blob/master/fatTopology.png)
+
+O mesmo número de switches utilizados pela topologia Fat-tree foram utilizados na simulação da Topologia Jellyfish. As figuras abaixo mostram exemplos retirados a partir dos dados obtido no mininet, utilizando o site http://demo.spear.narmox.com/app/?apiurl=demo#!/mininet, o qual reproduz a topologia.
+
+![Reprodução Topologia Fat-tree](https://github.com/fabioengel/TP1/blob/master/Fat-tree.png)
+
+![Reprodução Topologia Jellyfish](https://github.com/fabioengel/TP1/blob/master/jellyfish.png)
+
+
+
 
 ### Dificuldades Encontradas
 Considerando a falta de experiência com SDNs (Software Defined Networking), foi utilizada uma parcela considerável de tempo no teste de controladores para utilização no trabalho. A sessão de perguntas frequentes do mininet indica que para a utilização de topologias que possuem loops, ou seja, o caso deste trabalho, somente os controladores ONOS e Opendaylight possuem garantia de funcionamento. O Opendaylight possui ótimas funcionalidades, como visualização da topologia, porém, não foram encontradas implementações para o controladores trabalharem com os protocolos ECMP e KSP. Também não foram encontrados para o controlador ONOS e Ryu, este último também testado. 
