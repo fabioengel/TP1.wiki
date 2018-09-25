@@ -76,14 +76,14 @@ Testes utilizando um grande número de dispositivos falharam em sua utilização
 O mesmo número de switches utilizados pela topologia Fat-tree (20) foram utilizados na simulação da Topologia Jellyfish. As figuras abaixo mostram exemplos retirados a partir dos dados obtido no mininet, utilizando o site http://demo.spear.narmox.com/app/?apiurl=demo#!/mininet, o qual reproduz a topologia.
 
 ![Reprodução Topologia Fat-tree](https://github.com/fabioengel/TP1/blob/master/Fat-tree.png)
-FIG: Reprodução Topologia Fat-tree
+FIG: Reprodução Topologia Fat-tree com pod = 4.
 
 ![Reprodução Topologia Jellyfish](https://github.com/fabioengel/TP1/blob/master/jellyfish.png)
 FIG: Reprodução Topologia Jellyfish. Organização feita para demonstração, uma vez que a organização dos hosts é aleatória, respeitando o limite de links utilizados.
 
 Cada "Edge Switch" (conecta os hosts) na topologia Fat-tree conecta dois hosts, totalizando 16 ao todo. Já a topologia Jellyfish conecta um host a cada switch utilizado e 3 outros switches.
 
-Para as simulação de uso da largura de banda, utilizou-se um número aproximado de conexão entre hosts que simularam em modo cliente e servidor. Para o Fat-tree foram 8 hosts ativos (44% do total de hosts) e para a topologia Jellyfish 10 hosts (50%).
+Para as simulação de uso da largura de banda, utilizou-se um número aproximado de conexão aleatórias entre hosts que simularam em modo cliente e servidor. Para o Fat-tree foram 8 hosts ativos (44% do total de hosts) e para a topologia Jellyfish 10 hosts (50%).
 
 A ferramenta escolhida para testar a largura de banda foi o iperf. Iperf é amplamente utilizado para testes do tipo. Os pares cliente-servidor são iniciados em sequência, com os cliente enviando pacotes por um período de 10 segundos. Ao final são contabilizados o montante enviado de acordo com a topologia e o algoritmo de controle de congestionamento. O resultado encontra-se na tabela exibida anteriormente.
 
