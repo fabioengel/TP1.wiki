@@ -87,7 +87,7 @@ Para utilizar os scripts, execute o script Install.sh com privilégios de admini
 * sudo ./Install.sh
 
 A seguir, inicie o script tab1.py também com privilégios de administrador:
-*sudo python tab1.py
+* sudo python tab1.py
 
 As instruções para o uso são apresentadas pelo script. Inicialmente é gerada a figura 09 do artigo. A seguir são oferecidas as opções de simulação das Topologias Jellyfish e Fat-tree. Param ambas são instanciados scripts que utilizam a ferramenta iperf para geração de tráfego. Conforme dito anteriormente, instruções são fornecidas pelo script, bem como localização de resultados.
 
